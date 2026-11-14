@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AURA — Framed Prints</title>
+<link rel="stylesheet" href="styles.css" />
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<script>
+  // Apply saved theme immediately to avoid a flash of the wrong theme
+  (function () {
+    const saved = localStorage.getItem("aura_theme");
+    const theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", theme);
+  })();
+</script>
+</head>
+<body>
+
+  <header class="site-header">
+    <span class="logo">AURA</span>
+    <button id="cart-toggle" class="cart-toggle" aria-label="Open cart">
+      CART (<span id="cart-count">0</span>)
+    </button>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <span class="theme-icon-light">☀</span>
+      <span class="theme-icon-dark">☾</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Photo Framed Prints</p>
+    <h1>AURA</h1>
+    <p class="hero-byline">by Collin Xander</p>
+  </section>
+
+  <main>
+    <section id="product-grid" class="product-grid">
+      <!-- products injected by main.js -->
+    </section>
+  </main>
+
+  <div id="product-detail" class="product-detail">
+    <button id="detail-close" class="detail-close" aria-label="Close">&times;</button>
+    <div class="detail-inner">
+      <div id="detail-carousel-wrap" class="detail-carousel-wrap">
+        <!-- carousel injected by main.js -->
+      </div>
+      <div class="detail-info">
+        <p class="detail-badge">One of One — Signed Original</p>
+        <h2 id="detail-name"></h2>
+        <p id="detail-desc" class="detail-desc"></p>
+        <p id="detail-price" class="detail-price"></p>
+        <div class="detail-actions">
+          <button id="detail-buy-btn" class="checkout-btn">Buy Now</button>
+          <button id="detail-add-btn" class="add-cart-btn">Add to Cart</button>
+        </div>
+        <p class="detail-note">Signed by Collin Xander. Ships insured, tracked.</p>
+      </div>
+    </div>
+  </div>
+
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-drawer-inner">
+      <div class="cart-header">
+        <h2>CART</h2>
+        <button id="cart-close" aria-label="Close cart">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>TOTAL</span>
+          <span id="cart-total">$0</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn">Checkout</button>
+        <p id="cart-empty-msg" class="cart-empty-msg">Your cart is empty.</p>
+      </div>
+    </div>
+  </aside>
+  <div id="cart-overlay" class="cart-overlay"></div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Aura — by Collin Xander</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
