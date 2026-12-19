@@ -11,7 +11,7 @@ module.exports = [
     id: "split-multiplicity",
     name: "\"Aura\" — Split Multiplicity",
     description: "24\" x 36\" Canvas Print — One of one piece, signed by Collin Xander.",
-    price: 400,
+    price: 275,
     model: "models/splitmulti.gltf",
     images: ["images/splitmulti2.JPG", "images/splitmulti.jpg"]
   },
@@ -19,7 +19,7 @@ module.exports = [
     id: "aura-kayla-jackson",
     name: "\"Aura\" — Kayla Jackson",
     description: "24\" x 36\" Canvas Print — One of one piece, signed by Collin Xander.",
-    price: 400,
+    price: 275,
     model: "models/kaylaforaura.gltf",
     images: ["images/kaylaforaura2.JPG", "images/kaylaforaura.jpg"]
   },
@@ -27,7 +27,7 @@ module.exports = [
     id: "aura-lyne-lagat",
     name: "\"Aura\" — Lyne Lagat",
     description: "24\" x 36\" Matte Print — One of one piece, signed by Collin Xander.",
-    price: 500,
+    price: 400,
     model: "models/lyneforaura.gltf",
     images: ["images/lyneforaura2.JPG", "images/lyneforaura.jpg"]
   }
